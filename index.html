@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acompanhamento de Médicos do Esporte e Ortopedistas — CBD com Dr. Guilherme Ikeda</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde:    #2568a8;
+      --verde-cl: #4a90cc;
+      --verde-bg: #0d2845;
+      --ouro:     #c9a84c;
+      --ouro-cl:  #e8c96a;
+      --creme:    #f5f0e8;
+      --cinza:    #2a2a2a;
+      --txt:      #1a1a1a;
+      --branco:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--txt);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ── UTILITÁRIOS ─────────────────────────────── */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .btn-cta {
+      display: inline-block;
+      background: var(--verde-cl);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 18px 44px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: .4px;
+      transition: background .2s, transform .15s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-cta:hover { background: #1e5b9a; transform: translateY(-2px); }
+    .tag {
+      display: inline-block;
+      background: var(--ouro);
+      color: #1a1a1a;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-bottom: 16px;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    #hero {
+      background: linear-gradient(160deg, #071828 0%, #0d2845 55%, #0f2d4e 100%);
+      color: #fff;
+      padding: 70px 20px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(74,144,204,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero .tag { background: var(--ouro); color: #1a1a1a; }
+    #hero h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+    #hero h1 em { font-style: normal; color: var(--ouro-cl); }
+    #hero p.sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.82);
+      max-width: 580px;
+      margin: 0 auto 32px;
+    }
+    #hero .price-box {
+      display: inline-block;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(201,168,76,.4);
+      border-radius: 10px;
+      padding: 22px 36px;
+      margin-bottom: 28px;
+    }
+    #hero .price-de {
+      font-size: .95rem;
+      color: rgba(255,255,255,.5);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+    #hero .price-por {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--ouro-cl);
+      line-height: 1;
+    }
+    #hero .price-por span { font-size: 1.4rem; vertical-align: top; line-height: 2; }
+    #hero .price-desc {
+      font-size: .82rem;
+      color: rgba(255,255,255,.6);
+      margin-top: 6px;
+    }
+    #hero .urgencia {
+      font-size: .88rem;
+      color: rgba(255,255,255,.65);
+      margin-top: 14px;
+    }
+
+    /* ── DADOS / NÚMEROS ──────────────────────────── */
+    #numeros {
+      background: var(--creme);
+      padding: 48px 20px;
+    }
+    #numeros h2 {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 32px;
+    }
+    .grid-nums {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+    }
+    .num-card {
+      text-align: center;
+      padding: 24px 16px;
+      background: #fff;
+      border-radius: 8px;
+      border-top: 3px solid var(--verde);
+    }
+    .num-card .num { font-size: 2rem; font-weight: 800; color: var(--verde); line-height: 1.1; }
+    .num-card .num-label { font-size: .82rem; color: #555; margin-top: 6px; }
+
+    /* ── DOR ──────────────────────────────────────── */
+    #dor {
+      padding: 64px 20px;
+      background: #fff;
+    }
+    #dor h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      max-width: 640px;
+      margin: 0 auto 20px;
+      text-align: center;
+      line-height: 1.3;
+    }
+    #dor h2 em { font-style: normal; color: var(--verde); }
+    #dor .lead {
+      max-width: 620px;
+      margin: 0 auto 36px;
+      text-align: center;
+      color: #444;
+      font-size: 1.05rem;
+    }
+    .lista-dor {
+      max-width: 580px;
+      margin: 0 auto;
+      list-style: none;
+    }
+    .lista-dor li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 1rem;
+      color: #333;
+    }
+    .lista-dor li:last-child { border-bottom: none; }
+    .lista-dor .ico { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .citation {
+      background: #f9f9f9;
+      border-left: 4px solid var(--verde);
+      padding: 18px 22px;
+      border-radius: 0 6px 6px 0;
+      max-width: 620px;
+      margin: 32px auto 0;
+      font-size: .92rem;
+      color: #444;
+      font-style: italic;
+    }
+    .citation strong { font-style: normal; color: var(--verde); }
+
+    /* ── SOLUÇÃO / OFERTA ─────────────────────────── */
+    #solucao {
+      background: var(--verde-bg);
+      color: #fff;
+      padding: 64px 20px;
+      text-align: center;
+    }
+    #solucao h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      max-width: 660px;
+      margin: 0 auto 14px;
+      line-height: 1.3;
+    }
+    #solucao h2 em { font-style: normal; color: var(--ouro-cl); }
+    #solucao p.lead {
+      color: rgba(255,255,255,.8);
+      max-width: 540px;
+      margin: 0 auto 44px;
+      font-size: 1.05rem;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+    .card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(201,168,76,.25);
+      border-radius: 10px;
+      padding: 28px 22px;
+      text-align: left;
+    }
+    .card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1rem; font-weight: 700; color: var(--ouro-cl); margin-bottom: 8px; }
+    .card p { font-size: .9rem; color: rgba(255,255,255,.75); line-height: 1.55; }
+
+    /* ── AUTORIDADE ───────────────────────────────── */
+    #autoridade {
+      padding: 64px 20px;
+      background: #fff;
+    }
+    .autoridade-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 600px) {
+      .autoridade-inner { grid-template-columns: 1fr; text-align: center; }
+    }
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid var(--verde);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #autoridade .tag { margin-bottom: 10px; }
+    #autoridade h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+    #autoridade .role { font-size: .9rem; color: var(--verde); font-weight: 600; margin-bottom: 14px; }
+    #autoridade p { color: #444; font-size: .98rem; margin-bottom: 10px; line-height: 1.65; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    @media (max-width: 600px) { .badges { justify-content: center; } }
+    .badge {
+      background: var(--creme);
+      border: 1px solid #d0c8b8;
+      color: #444;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+
+    /* ── PARA QUEM É ──────────────────────────────── */
+    #para-quem {
+      background: var(--creme);
+      padding: 64px 20px;
+      text-align: center;
+    }
+    #para-quem h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin-bottom: 10px; }
+    #para-quem .lead { color: #555; max-width: 500px; margin: 0 auto 36px; }
+    .para-quem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .pq-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 22px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      border-left: 4px solid var(--verde);
+    }
+    .pq-card .pq-ico { font-size: 1.5rem; flex-shrink: 0; }
+    .pq-card p { font-size: .92rem; color: #333; line-height: 1.55; }
+
+    /* ── PREÇO FINAL ──────────────────────────────── */
+    #preco {
+      background: linear-gradient(160deg, #071828 0%, #0d2845 100%);
+      color: #fff;
+      padding: 72px 20px;
+      text-align: center;
+    }
+    #preco h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.3;
+    }
+    #preco h2 em { font-style: normal; color: var(--ouro-cl); }
+    .planos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    @media (max-width: 640px) {
+      .planos-grid { grid-template-columns: 1fr; }
+    }
+    .plano-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .plano-card.destaque {
+      border-color: var(--ouro);
+      background: rgba(201,168,76,.08);
+      box-shadow: 0 0 32px rgba(201,168,76,.18);
+    }
+    .badge-top {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ouro);
+      color: #1a1a1a;
+      font-size: .68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 4px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .plano-label {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 14px;
+    }
+    .plano-card.destaque .plano-label { color: var(--ouro-cl); }
+    .plano-card .de {
+      font-size: .95rem;
+      color: rgba(255,255,255,.4);
+      text-decoration: line-through;
+      margin-bottom: 6px;
+      min-height: 1.4em;
+    }
+    .plano-card .por {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--ouro-cl);
+      line-height: 1;
+    }
+    .plano-card .por span.prefix { font-size: 1.5rem; vertical-align: top; line-height: 2; }
+    .plano-card .por span.suffix { font-size: 1.1rem; vertical-align: bottom; line-height: 2.2; font-weight: 600; }
+    .plano-card .unico {
+      font-size: .83rem;
+      color: rgba(255,255,255,.5);
+      margin-top: 8px;
+    }
+    .badge-garantia {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 20px;
+      padding: 5px 13px;
+      font-size: .78rem;
+      color: rgba(255,255,255,.75);
+      margin-top: 12px;
+    }
+    .plano-btn {
+      display: block;
+      margin-top: 20px;
+      background: var(--verde-cl);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .plano-btn:hover { background: #1e5b9a; transform: translateY(-2px); }
+    .plano-card.destaque .plano-btn {
+      background: var(--ouro);
+      color: #1a1a1a;
+    }
+    .plano-card.destaque .plano-btn:hover { background: var(--ouro-cl); }
+    .checklist {
+      list-style: none;
+      max-width: 440px;
+      margin: 0 auto 32px;
+      text-align: left;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: .97rem;
+      color: rgba(255,255,255,.85);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist .ck { color: var(--verde-cl); font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+    #preco .urgencia-final {
+      font-size: .88rem;
+      color: rgba(255,255,255,.55);
+      margin-top: 16px;
+    }
+
+    /* ── TOGGLE DE PLANOS ─────────────────────────── */
+    .plano-toggle {
+      display: flex;
+      justify-content: center;
+      background: rgba(255,255,255,.08);
+      border-radius: 40px;
+      padding: 5px;
+      width: fit-content;
+      margin: 0 auto 36px;
+      gap: 4px;
+    }
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,.6);
+      font-size: .88rem;
+      font-weight: 600;
+      padding: 9px 22px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+    .toggle-btn.active {
+      background: var(--verde-cl);
+      color: #fff;
+    }
+    .toggle-btn.active.assin-btn {
+      background: var(--ouro);
+      color: #1a1a1a;
+    }
+
+    /* ── EXIT INTENT MODAL ────────────────────────── */
+    #exit-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    #exit-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .exit-inner {
+      background: #fff;
+      border-radius: 16px;
+      padding: 48px 40px 40px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+    .exit-close-x {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #bbb;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .exit-close-x:hover { color: #777; }
+    .exit-inner h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--txt);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .exit-inner p {
+      color: #555;
+      font-size: .97rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .exit-garantia {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eef5ff;
+      border: 1px solid #c0d8f0;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: .82rem;
+      color: var(--verde);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .exit-inner .btn-exit-primary {
+      display: block;
+      width: 100%;
+      background: var(--ouro);
+      color: #1a1a1a;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: background .2s;
+    }
+    .exit-inner .btn-exit-primary:hover { background: var(--ouro-cl); }
+    .exit-fechar {
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: .85rem;
+      cursor: pointer;
+      text-decoration: underline;
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .exit-fechar:hover { color: #666; }
+
+    /* ── FAQ ──────────────────────────────────────── */
+    #faq {
+      padding: 64px 20px;
+      background: #fff;
+    }
+    #faq h2 { text-align: center; font-size: 1.7rem; font-weight: 800; margin-bottom: 36px; }
+    .faq-list { max-width: 660px; margin: 0 auto; }
+    details {
+      border-bottom: 1px solid #e8e8e8;
+      padding: 6px 0;
+    }
+    summary {
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px 0;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--txt);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 1.4rem; color: var(--verde); transition: transform .2s; }
+    details[open] summary::after { content: '−'; }
+    details p { font-size: .95rem; color: #444; padding-bottom: 16px; line-height: 1.65; }
+
+    /* ── CTA FINAL ────────────────────────────────── */
+    #cta-final {
+      background: var(--creme);
+      padding: 60px 20px;
+      text-align: center;
+    }
+    #cta-final h2 { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 800; margin-bottom: 10px; }
+    #cta-final p { color: #555; max-width: 480px; margin: 0 auto 28px; }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,.4);
+      text-align: center;
+      font-size: .8rem;
+      padding: 28px 20px;
+    }
+    footer a { color: rgba(255,255,255,.4); text-decoration: none; }
+
+    /* ── STICKY CTA MOBILE ────────────────────────── */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--verde);
+      padding: 14px 20px;
+      text-align: center;
+      z-index: 999;
+      box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+    }
+    .sticky-cta a {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      display: block;
+    }
+    @media (max-width: 600px) { .sticky-cta { display: block; } }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <span class="tag">Exclusivo para Médicos do Esporte e Ortopedistas</span>
+    <h1>
+      Prescreva CBD com <em>precisão científica</em><br>
+      para seus atletas — e tenha o<br>Dr. Guilherme Ikeda ao seu lado
+    </h1>
+    <p class="sub">
+      Acompanhamento direto pelo celular do médico que ensinou no Núcleo Ikeda
+      <em>"CBD na Medicina do Esporte e Ortopedia"</em>. Recuperação tecidual,
+      tendinopatia, sono e blindagem WADA na prática.
+    </p>
+
+    <div class="price-box">
+      <div class="price-de">De R$ 257,00</div>
+      <div class="price-por"><span>R$&nbsp;</span>97<span style="font-size:1.3rem; vertical-align:bottom; line-height:1.8">,00</span></div>
+      <div class="price-desc">Pagamento único — acesso imediato</div>
+    </div>
+
+    <br>
+    <a href="https://pay.kiwify.com.br/0P9VrFD" target="_blank" class="btn-cta">Quero acesso ao acompanhamento →</a>
+    <p class="urgencia">⚡ Oferta por tempo limitado · Vagas restritas</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     NÚMEROS
+════════════════════════════════════════════════ -->
+<section id="numeros">
+  <div class="container">
+    <h2>O atleta já chegou ao seu consultório usando CBD.</h2>
+    <div class="grid-nums">
+      <div class="num-card">
+        <div class="num">26%</div>
+        <div class="num-label">Atletas profissionais usam CBD <strong>sem orientação médica</strong> (2022–2024)</div>
+      </div>
+      <div class="num-card">
+        <div class="num">US$ 3,1 bi</div>
+        <div class="num-label">Mercado global de CBD esportivo projetado até 2028</div>
+      </div>
+      <div class="num-card">
+        <div class="num">30–50%</div>
+        <div class="num-label">Das lesões esportivas são tendinopatias — alta cronificação</div>
+      </div>
+      <div class="num-card">
+        <div class="num">67%</div>
+        <div class="num-label">Atletas masters relatam dor músculo-esquelética crônica</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     DOR
+════════════════════════════════════════════════ -->
+<section id="dor">
+  <div class="container">
+    <h2>Seu atleta já está usando CBD.<br><em>A questão é: com ou sem você?</em></h2>
+    <p class="lead">
+      Em 2018 a WADA removeu o CBD da lista de proibidos. UFC, NFL e MLB já flexibilizaram.
+      O atleta compra em academia, loja de suplemento e site internacional — e quem prescreve
+      sem dominar mecanismo expõe a carreira do paciente e a própria licença.
+    </p>
+
+    <ul class="lista-dor">
+      <li>
+        <span class="ico">⚠️</span>
+        <span>Risco real de doping involuntário por contaminação cruzada com THC em produtos sem COA</span>
+      </li>
+      <li>
+        <span class="ico">⚠️</span>
+        <span>DOMS, tendinopatia refratária e ansiedade pré-prova sem opção segura à mão</span>
+      </li>
+      <li>
+        <span class="ico">⚠️</span>
+        <span>AINEs crônicos prejudicando síntese proteica, cicatrização colágena e função renal</span>
+      </li>
+      <li>
+        <span class="ico">⚠️</span>
+        <span>Dúvida sobre dose por desfecho — sono, recuperação, ansiedade, dor crônica</span>
+      </li>
+      <li>
+        <span class="ico">⚠️</span>
+        <span>Atletas em ciclo hormonal com risco de interação CYP2D6/CYP3A4 sem referência prática</span>
+      </li>
+      <li>
+        <span class="ico">⚠️</span>
+        <span>Casos pós-operatórios e fraturas em consolidação sem par de olhos especialista</span>
+      </li>
+    </ul>
+
+    <blockquote class="citation">
+      <strong>"Eles já estão usando. A única pergunta é:<br>
+      vão usar com ciência ou sem ela?"</strong><br><br>
+      — Dr. Guilherme Ikeda, Núcleo Ikeda · CBD na Medicina do Esporte e Ortopedia
+    </blockquote>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     SOLUÇÃO
+════════════════════════════════════════════════ -->
+<section id="solucao">
+  <div class="container">
+    <span class="tag" style="background:var(--ouro)">O que você recebe</span>
+    <h2>Acompanhamento real.<br><em>Direto no seu celular.</em></h2>
+    <p class="lead">
+      Não é curso gravado. Não é grupo de WhatsApp com 500 médicos.
+      É o Dr. Guilherme Ikeda — referência do Núcleo Ikeda em CBD esportivo —
+      junto com você nos seus casos reais.
+    </p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Acesso direto ao Dr. Ikeda</h3>
+        <p>Tire dúvidas reais dos seus casos diretamente com o especialista, pelo celular.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🏃</div>
+        <h3>Casos esportivos reais</h3>
+        <p>DOMS, tendinopatia, dor crônica, pós-operatório, ansiedade pré-prova — discuta cada cenário com fenotipagem específica do atleta.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚖️</div>
+        <h3>Blindagem WADA + Anvisa</h3>
+        <p>Prescreva dentro da WADA 2024, CBF, COB, CBAt e Anvisa RDC 327/2019 e 660/2022 com segurança jurídica.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Posologia por desfecho</h3>
+        <p>Doses específicas para sono, ansiedade pré-prova, recuperação muscular, tendinopatia e dor crônica — com janela terapêutica e via de administração.</p>
+      </div>
+    </div>
+
+    <a href="https://pay.kiwify.com.br/0P9VrFD" target="_blank" class="btn-cta">Garantir minha vaga por R$ 97 →</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     AUTORIDADE
+════════════════════════════════════════════════ -->
+<section id="autoridade">
+  <div class="container">
+    <div class="autoridade-inner">
+      <div class="avatar"><img src="drgui.png" alt="Dr. Guilherme Ikeda" /></div>
+      <div>
+        <span class="tag">Quem te acompanha</span>
+        <h2>Dr. Guilherme Ikeda</h2>
+        <p class="role">Médico Especialista em Canabidiol Clínico</p>
+        <p>
+          Referência do Núcleo Ikeda com a aula
+          <em>"CBD na Medicina do Esporte e Ortopedia: Da Recuperação Tecidual à Performance
+          Translacional"</em> — leitura translacional sobre prescrição de CBD para atletas
+          baseada em evidência convergente.
+        </p>
+        <p>
+          Seus protocolos são fundamentados em ensaios randomizados de alto impacto
+          (J Int Soc Sports Nutr 2024, BMJ Open 2025, Sports Medicine, British Journal of
+          Pharmacology) e nos marcos regulatórios WADA 2024 e Anvisa. Não é teoria — é
+          prática clínica com rastreabilidade científica.
+        </p>
+        <div class="badges">
+          <span class="badge">Núcleo Ikeda</span>
+          <span class="badge">@drguilhermeikeda</span>
+          <span class="badge">@h3brasilcbd</span>
+          <span class="badge">WADA 2024</span>
+          <span class="badge">Anvisa RDC 327/2019</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     PARA QUEM É
+════════════════════════════════════════════════ -->
+<section id="para-quem">
+  <div class="container">
+    <h2>Para quem é esse acompanhamento</h2>
+    <p class="lead">Este acesso é exclusivo para médicos que querem prescrever CBD com autoridade clínica para atletas e pacientes ortopédicos.</p>
+    <div class="para-quem-grid">
+      <div class="pq-card">
+        <div class="pq-ico">✅</div>
+        <p>Médico do esporte que atende atletas profissionais ou amadores e recebe perguntas sobre CBD</p>
+      </div>
+      <div class="pq-card">
+        <div class="pq-ico">✅</div>
+        <p>Ortopedista com pacientes em pós-operatório, tendinopatias crônicas ou fraturas em consolidação</p>
+      </div>
+      <div class="pq-card">
+        <div class="pq-ico">✅</div>
+        <p>Clínico geral, fisiatra ou reumatologista com pacientes em dor músculo-esquelética crônica</p>
+      </div>
+      <div class="pq-card">
+        <div class="pq-ico">✅</div>
+        <p>Médico que quer estar na vanguarda do mercado esportivo de CBD — segmento que cresce 34% ao ano</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     PREÇO
+════════════════════════════════════════════════ -->
+<section id="preco">
+  <div class="container">
+    <h2>Escolha como quer ter o Dr. Ikeda<br><em>ao seu lado</em></h2>
+
+    <div class="plano-toggle">
+      <button class="toggle-btn active" data-plano="ambos">Ver os dois</button>
+      <button class="toggle-btn" data-plano="unico">Pagamento Único</button>
+      <button class="toggle-btn assin-btn" data-plano="assinatura">Assinatura</button>
+    </div>
+
+    <div class="planos-grid">
+
+      <!-- PAGAMENTO ÚNICO -->
+      <div class="plano-card">
+        <div class="plano-label">Pagamento Único</div>
+        <div class="de">De R$ 257,00</div>
+        <div class="por"><span class="prefix">R$&nbsp;</span>97<span class="suffix">,00</span></div>
+        <div class="unico">Uma parcela · sem recorrência</div>
+        <a href="https://pay.kiwify.com.br/0P9VrFD" target="_blank" class="plano-btn">
+          Comprar por R$ 97 →
+        </a>
+      </div>
+
+      <!-- ASSINATURA -->
+      <div class="plano-card destaque">
+        <div class="badge-top">★ Recomendado</div>
+        <div class="plano-label">Assinatura Mensal</div>
+        <div class="de">&nbsp;</div>
+        <div class="por"><span class="prefix">R$&nbsp;</span>87<span class="suffix">/mês</span></div>
+        <div class="unico">Acesso contínuo · cancele quando quiser</div>
+        <div class="badge-garantia">🛡️ Garantia de 7 dias</div>
+        <a href="https://pay.kiwify.com.br/vCSKzFJ" target="_blank" class="plano-btn">
+          Assinar agora →
+        </a>
+      </div>
+
+    </div>
+
+    <ul class="checklist">
+      <li><span class="ck">✔</span> Acesso direto ao Dr. Guilherme Ikeda pelo celular</li>
+      <li><span class="ck">✔</span> Discussão de casos esportivos e ortopédicos reais</li>
+      <li><span class="ck">✔</span> Posologia por desfecho (sono, ansiedade, recuperação, dor)</li>
+      <li><span class="ck">✔</span> Blindagem WADA, CBF, COB, CBAt e Anvisa</li>
+      <li><span class="ck">✔</span> Critério para COA, certificação NSF e Informed Sport</li>
+      <li><span class="ck">✔</span> Manejo de interações CYP2D6/CYP3A4 e ciclos hormonais</li>
+    </ul>
+
+    <p class="urgencia-final">⚡ Vagas limitadas · Oferta por tempo limitado</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq-list">
+
+      <details>
+        <summary>Como funciona o acesso ao Dr. Ikeda?</summary>
+        <p>Após a confirmação do pagamento, você recebe o contato direto do Dr. Guilherme Ikeda para envio de dúvidas e casos clínicos pelo celular. O acesso é pessoal e intransferível.</p>
+      </details>
+
+      <details>
+        <summary>Atleta competidor pode usar CBD sem cair em doping?</summary>
+        <p>Sim. Desde 2018 o CBD foi removido da lista WADA. Porém, o THC permanece proibido em competição (limite urinário 150 ng/mL). O acompanhamento orienta a usar exclusivamente CBD isolado certificado, com COA verificado por lote, e quando indicado preferir produtos com selo NSF Certified for Sport ou Informed Sport.</p>
+      </details>
+
+      <details>
+        <summary>O CBD substitui AINEs ou fisioterapia?</summary>
+        <p>Não. O CBD é abordagem moduladora adjuvante — atua sobre o terreno inflamatório, neurovegetativo e tecidual sem bloquear a sinalização anabólica necessária para adaptação ao treino. A indicação é fenotipada por demanda do atleta, não substituição automática de protocolos clássicos.</p>
+      </details>
+
+      <details>
+        <summary>Como dosar para sono, ansiedade, recuperação ou tendinopatia?</summary>
+        <p>Cada desfecho clínico tem dose, via e janela específicas. Sono: 25–75 mg oral 60–90 min antes de dormir. Ansiedade pré-prova: 150–300 mg oral 60 min antes. Recuperação muscular: 30–60 mg oral pós-treino. Tendinopatia: tópico + 30–60 mg oral. Dor crônica: 50–150 mg/dia titulado. O acompanhamento detalha titulação individual e tolerabilidade.</p>
+      </details>
+
+      <details>
+        <summary>E para pós-operatório ortopédico ou fratura em consolidação?</summary>
+        <p>Há sinal clínico relevante. O ensaio randomizado triplo-cego de Brazeau et al. (BMJ Open, 2025) mostrou redução de dor e marcadores inflamatórios em fratura de osso longo. O CBD entra como adjuvante em estratégia opioid-sparing — com posologia, monitoramento de transaminases e atenção a interações via CYP450.</p>
+      </details>
+
+      <details>
+        <summary>O CBD prescrito está dentro da regulamentação Anvisa?</summary>
+        <p>Sim. Todo o protocolo é fundamentado nas resoluções Anvisa RDC 327/2019 e RDC 660/2022 e segue WADA 2024, CBF, COB e CBAt. A blindagem regulatória — médica e do atleta — é um dos pilares do acompanhamento.</p>
+      </details>
+
+      <details>
+        <summary>Preciso de experiência prévia com CBD para participar?</summary>
+        <p>Não. O acompanhamento atende tanto médicos que estão iniciando na prescrição esportiva quanto aqueles que já prescrevem e precisam aprofundar fenotipagem, posologia por desfecho e manejo de casos complexos (polifarmácia, ciclo hormonal, atleta de elite).</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     CTA FINAL
+════════════════════════════════════════════════ -->
+<section id="cta-final">
+  <div class="container">
+    <h2>O atleta não vai esperar você se sentir pronto.</h2>
+    <p>
+      26% dos atletas profissionais já usam CBD — com ou sem você.
+      Tenha o especialista do Núcleo Ikeda ao seu lado para prescrever com precisão e blindagem WADA.
+    </p>
+    <a href="https://pay.kiwify.com.br/0P9VrFD" target="_blank" class="btn-cta">Garantir acesso por R$ 97 →</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer>
+  <p>© 2025 Dr. Guilherme Ikeda · <a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a></p>
+  <p style="margin-top:8px">Este conteúdo é destinado exclusivamente a profissionais de saúde habilitados para prescrição.</p>
+</footer>
+
+<!-- ════════════════════════════════════════════════
+     STICKY CTA (MOBILE)
+════════════════════════════════════════════════ -->
+<div class="sticky-cta">
+  <a href="https://pay.kiwify.com.br/0P9VrFD" target="_blank">Acompanhamento por R$ 97 — Garantir →</a>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     EXIT INTENT MODAL
+════════════════════════════════════════════════ -->
+<div id="exit-modal">
+  <div class="exit-inner">
+    <button class="exit-close-x" onclick="fecharModal()">×</button>
+    <h3>Espera — antes de sair.</h3>
+    <p>
+      A assinatura tem <strong>garantia incondicional de 7 dias</strong>.<br>
+      Se não gostar por qualquer motivo, devolvemos 100% do valor. Sem perguntas.
+    </p>
+    <div class="exit-garantia">🛡️ Garantia de 7 dias · Risco zero</div>
+    <a href="https://pay.kiwify.com.br/vCSKzFJ" target="_blank" class="btn-exit-primary" onclick="fecharModal()">
+      Quero experimentar por R$ 87/mês →
+    </a>
+    <button class="exit-fechar" onclick="fecharModal()">Não, prefiro sair sem garantia</button>
+  </div>
+</div>
+
+<script>
+  // ── Toggle de planos ──────────────────────────────
+  document.querySelectorAll('.toggle-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.toggle-btn').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      var plano = this.dataset.plano;
+      var grid = document.querySelector('.planos-grid');
+      var cardUnico = document.querySelector('.plano-card:not(.destaque)');
+      var cardAssin = document.querySelector('.plano-card.destaque');
+      if (plano === 'ambos') {
+        cardUnico.style.display = '';
+        cardAssin.style.display = '';
+        grid.style.gridTemplateColumns = '';
+        grid.style.maxWidth = '';
+      } else if (plano === 'unico') {
+        cardUnico.style.display = '';
+        cardAssin.style.display = 'none';
+        grid.style.gridTemplateColumns = '1fr';
+        grid.style.maxWidth = '360px';
+      } else {
+        cardUnico.style.display = 'none';
+        cardAssin.style.display = '';
+        grid.style.gridTemplateColumns = '1fr';
+        grid.style.maxWidth = '360px';
+      }
+    });
+  });
+
+  // ── Exit intent ───────────────────────────────────
+  var exitShown = false;
+
+  function mostrarModal() {
+    if (!exitShown) {
+      exitShown = true;
+      document.getElementById('exit-modal').classList.add('active');
+    }
+  }
+
+  function fecharModal() {
+    document.getElementById('exit-modal').classList.remove('active');
+  }
+
+  // Desktop: mouse sai pelo topo da janela
+  document.addEventListener('mouseleave', function(e) {
+    if (e.clientY < 5) mostrarModal();
+  });
+
+  // Mobile: usuário muda de aba ou minimiza
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'hidden') mostrarModal();
+  });
+
+  // Fecha ao clicar no backdrop
+  document.getElementById('exit-modal').addEventListener('click', function(e) {
+    if (e.target === this) fecharModal();
+  });
+</script>
+
+</body>
+</html>
